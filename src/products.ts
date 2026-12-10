@@ -9,7 +9,7 @@ import {
   query
 } from "firebase/firestore";
 
-import { db } from "./firebase";
+import { db, isFirebaseConfigured } from "./firebase";
 
 export interface Product {
   id?: string;
@@ -28,7 +28,9 @@ const productsRef = collection(db, "products");
 
 // Get all products
 export async function getProducts(): Promise<Product[]> {
-  const q = query(productsRef, orderBy("createdAt", "desc"));
+  if (!isFirebaseConfigured) return [];
+
+  const q =query(productsRef, orderBy("createdAt", "desc"));
   const snapshot = await getDocs(q);
 
   return snapshot.docs.map((item) => ({
