@@ -372,7 +372,7 @@ export default function AdminPanel() {
 const styles: Record<string, React.CSSProperties> = {
   page: {
     minHeight: "100vh",
-    background: "#f7f6fc",
+    background: "var(--bg)",
     padding: "24px 16px",
     boxSizing: "border-box"
   },
@@ -383,12 +383,13 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 20
   },
   card: {
-    background: "#fff",
+    background: "var(--surface)",
+    border: "1px solid var(--border)",
     padding: 22,
     borderRadius: 16,
     display: "grid",
     gap: 14,
-    boxShadow: "0 4px 20px rgba(0,0,0,0.04)"
+    boxShadow: "0 4px 20px rgba(0,0,0,0.35)"
   },
   header: {
     display: "flex",
@@ -399,14 +400,15 @@ const styles: Record<string, React.CSSProperties> = {
   input: {
     width: "100%",
     padding: 13,
-    border: "1px solid #e5e2ee",
+    border: "1px solid var(--border)",
     borderRadius: 9,
     fontSize: 14,
     boxSizing: "border-box",
-    background: "#fff"
+    color: "var(--text)",
+    background: "var(--surface-2)"
   },
   button: {
-    background: "#7653df",
+    background: "var(--grad)",
     color: "#fff",
     padding: 13,
     border: 0,
@@ -414,15 +416,15 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 600
   },
   secondary: {
-    background: "#eee9fc",
-    color: "#6746c8",
+    background: "rgba(138, 61, 255, 0.16)",
+    color: "var(--accent)",
     padding: "10px 14px",
     border: 0,
     borderRadius: 8
   },
   danger: {
-    background: "#feecec",
-    color: "#c62828",
+    background: "rgba(239, 68, 68, 0.14)",
+    color: "#ff7b7b",
     padding: "10px 14px",
     border: 0,
     borderRadius: 8
@@ -438,7 +440,7 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: "center",
     gap: 12,
     padding: "14px 0",
-    borderBottom: "1px solid #eee"
+    borderBottom: "1px solid var(--border)"
   },
   actions: {
     display: "flex",
