@@ -21,7 +21,6 @@ import {
   Compass,
   ShoppingBag,
   UserRound,
-  ShieldCheck,
   Mail,
   MessageCircle,
   Send
@@ -72,11 +71,6 @@ function Header() {
           <Link to="/profile" className="header-admin">
             <UserRound size={15} />
             Account
-          </Link>
-
-          <Link to="/admin" className="header-admin">
-            <ShieldCheck size={15} />
-            Admin
           </Link>
 
           <Link to="/shop" className="header-shop">
@@ -131,7 +125,6 @@ function Footer() {
           <Link to="/profile">Profile</Link>
           <Link to="/login">Login</Link>
           <Link to="/contact">Contact</Link>
-          <Link to="/admin">Admin</Link>
         </div>
       </div>
 
@@ -150,7 +143,7 @@ function ProductCard({ product }: { product: Product }) {
         {product.image ? (
           <img src={product.image} alt={product.title} />
         ) : (
-          <div className="product-placeholder">A.</div>
+          <img src="/logo.png" alt="" className="product-placeholder" />
         )}
 
         {product.featured && (
@@ -497,7 +490,7 @@ Please share the purchase details.`;
           {product.image ? (
             <img src={product.image} alt={product.title} />
           ) : (
-            <div className="product-placeholder">A.</div>
+            <img src="/logo.png" alt="" className="product-placeholder" />
           )}
         </div>
 
@@ -684,7 +677,9 @@ function AboutPage() {
       </div>
 
       <div className="about-story">
-        <div className="about-monogram">A.</div>
+        <div className="about-monogram">
+          <img src="/logo.png" alt="ANSU CREATE logo" />
+        </div>
 
         <div>
           <span className="section-kicker">OUR PURPOSE</span>
