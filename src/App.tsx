@@ -37,13 +37,28 @@ import {
   ProfilePage
 } from "./AuthPages";
 
+function Logo() {
+  return (
+    <Link to="/" className="logo" aria-label="ANSU CREATE home">
+      <img
+        src="/logo.png"
+        alt=""
+        className="logo-mark"
+        width={38}
+        height={38}
+      />
+      <span className="logo-text">
+        ANSU<span>CREATE.</span>
+      </span>
+    </Link>
+  );
+}
+
 function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link to="/" className="logo">
-          ANSU<span>CREATE.</span>
-        </Link>
+        <Logo />
 
         <nav className="nav-links">
           <NavLink to="/" end>Home</NavLink>
@@ -104,9 +119,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div>
-          <Link to="/" className="logo">
-            ANSU<span>CREATE.</span>
-          </Link>
+          <Logo />
           <p>Ideas into Products.</p>
         </div>
 
@@ -197,63 +210,83 @@ function HomePage({ products }: { products: Product[] }) {
 
   return (
     <>
-      <section className="home-hero">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-dot" />
-            A WORLD OF DIGITAL CREATIONS
-          </div>
-
-          <h1>
-            Ideas deserve
-            <br />
-            to become <span>real.</span>
-          </h1>
-
-          <p>
-            Discover thoughtfully created digital products,
-            useful apps and resources made to inspire your next step.
-          </p>
-
-          <div className="hero-buttons">
-            <Link to="/shop" className="primary-button">
-              Explore the shop <ArrowUpRight size={17} />
-            </Link>
-
-            <Link to="/about" className="secondary-button">
-              Our story
-            </Link>
-          </div>
-
-          <div className="hero-note">
-            <Sparkles size={15} />
-            Independent digital creations.
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="visual-glow" />
-          <div className="visual-orbit orbit-one" />
-          <div className="visual-orbit orbit-two" />
-
-          <div className="visual-card">
-            <div className="visual-card-top">
-              <span>ANSU CREATE</span>
-              <Sparkles size={17} />
+      <div className="hero-bg">
+        <section className="home-hero">
+          <div className="hero-copy">
+            <div className="hero-pill">
+              <Sparkles size={14} />
+              Ideas for Everyone
             </div>
 
-            <div className="visual-letter">A.</div>
+            <h1>
+              <span className="hero-line">Your Ideas</span>
+              <span className="hero-line">Deserve Better</span>
+              <span className="hero-line hero-accent">
+                Tools.
+                <svg
+                  className="hero-swoosh"
+                  viewBox="0 0 320 24"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="swooshGradient"
+                      x1="0"
+                      y1="0"
+                      x2="1"
+                      y2="0"
+                    >
+                      <stop offset="0" stopColor="#6d2ef0" />
+                      <stop offset="1" stopColor="#af40ff" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M4 17 C 70 4, 190 3, 316 11"
+                    fill="none"
+                    stroke="url(#swooshGradient)"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h1>
 
-            <div className="visual-card-bottom">
-              <span>IDEAS INTO PRODUCTS.</span>
-              <span>EST. 2026</span>
+            <p>
+              Discover useful digital products, creative tools
+              and resources made to bring your ideas to life.
+            </p>
+
+            <div className="hero-buttons">
+              <Link to="/shop" className="primary-button">
+                Explore the shop <ArrowUpRight size={17} />
+              </Link>
+
+              <Link to="/about" className="secondary-button">
+                Our story
+              </Link>
+            </div>
+
+            <div className="hero-note">
+              <Sparkles size={15} />
+              Independent digital creations.
             </div>
           </div>
 
-          <div className="floating-tag tag-one">Digital ideas ✦</div>
-          <div className="floating-tag tag-two">Made to create.</div>
-        </div>
-      </section>
+          <div className="hero-visual">
+            <img
+              className="hero-image"
+              src="/image/ansu-hero.webp"
+              srcSet="/image/ansu-hero-640.webp 640w, /image/ansu-hero.webp 1024w"
+              sizes="(max-width: 900px) 92vw, 540px"
+              width={1024}
+              height={1024}
+              fetchPriority="high"
+              alt="ANSU CREATE on a laptop and a phone, with Digital Products, Store, Development and Create More cards around them"
+            />
+          </div>
+        </section>
+      </div>
 
       <section className="intro-strip">
         <span>DESIGNED WITH PURPOSE</span>
@@ -293,7 +326,13 @@ function HomePage({ products }: { products: Product[] }) {
           </Link>
         </div>
 
-        <div className="banner-symbol">A.</div>
+        <img
+          src="/logo.png"
+          alt=""
+          className="banner-symbol"
+          width={190}
+          height={190}
+        />
       </section>
     </>
   );
