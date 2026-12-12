@@ -23,7 +23,9 @@ import {
   UserRound,
   Mail,
   MessageCircle,
-  Send
+  Send,
+  Share2,
+  Check
 } from "lucide-react";
 
 import AdminPanel from "./AdminPanel";
@@ -450,6 +452,7 @@ function ProductPage({ products }: { products: Product[] }) {
   const { id } = useParams();
   const product = products.find((item) => item.id === id);
   const navigate = useNavigate();
+  const [copied, setCopied] = useState(false);
 
   if (!product) {
     return (
@@ -479,6 +482,38 @@ Please share the purchase details.`;
 
   const isFree = Number(product.price) <= 0;
 
+  async function handleShare() {
+    if (!product) return;
+
+    const url = `${window.location.origin}/product/${product.id}`;
+
+    // On phones this opens the normal share sheet (WhatsApp, Instagram, etc.)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${product.title} - ANSU CREATE`,
+          text: `Check out ${product.title} on ANSU CREATE`,
+          url
+        });
+        return;
+      } catch (error) {
+        // The person closed the share sheet, nothing more to do
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
+    // Browsers without a share sheet: copy the link instead
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.prompt("Copy this link:", url);
+    }
+  }
+
   return (
     <main className="page-container product-detail">
       <button className="back-link" onClick={() => navigate(-1)}>
@@ -503,6 +538,7 @@ Please share the purchase details.`;
 
           <p>{product.description}</p>
 
+          <div className="detail-actions">
           {isFree ? (
             product.downloadUrl ? (
               <a
@@ -533,6 +569,17 @@ Please share the purchase details.`;
               Buy via WhatsApp <ArrowUpRight size={16} />
             </a>
           )}
+
+          <button
+            type="button"
+            className={copied ? "share-button copied" : "share-button"}
+            onClick={handleShare}
+            aria-label="Share this product"
+          >
+            {copied ? <Check size={17} /> : <Share2 size={17} />}
+            {copied ? "Link copied" : "Share"}
+          </button>
+          </div>
 
           <div className="detail-note">
             <Sparkles size={16} />

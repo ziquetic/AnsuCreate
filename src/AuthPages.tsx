@@ -434,7 +434,7 @@ export function ProfilePage() {
           </span>
         </div>
 
-        <div className="account-hero-symbol">A.</div>
+        <img src="/logo.png" alt="" className="account-hero-symbol" width={120} height={120} />
       </section>
 
       {notice && (
@@ -588,7 +588,7 @@ export function ProfilePage() {
                   </Link>
                 </div>
 
-                <div className="account-shop-symbol">A.</div>
+                <img src="/logo.png" alt="" className="account-shop-symbol" width={84} height={84} />
               </div>
             </>
           )}

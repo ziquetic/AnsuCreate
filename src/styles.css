@@ -364,7 +364,7 @@ button {
   border-radius: 34px;
   border: 1px solid rgba(255, 255, 255, .16);
   box-shadow: 0 30px 70px rgba(109, 46, 240, .38);
-  background: var(--lavender);
+  background: var(--surface);
 }
 
 .intro-strip {
@@ -811,6 +811,39 @@ button {
   font-size: 14px;
   line-height: 1.9;
   margin-bottom: 30px;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 123, 255, .45);
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.share-button:hover {
+  background: rgba(138, 61, 255, .26);
+  transform: translateY(-2px);
+}
+
+.share-button.copied {
+  border-color: rgba(94, 224, 138, .5);
+  background: rgba(53, 168, 83, .14);
+  color: #5ee08a;
 }
 
 .disabled-button {
@@ -1763,9 +1796,11 @@ button {
   right: 35px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 110px;
-  font-weight: 800;
-  color: rgba(167, 123, 255, .10);
+  width: 120px;
+  height: 120px;
+  border-radius: 23%;
+  opacity: .16;
+  pointer-events: none;
 }
 
 .account-dashboard-layout {
@@ -1978,9 +2013,10 @@ button {
 }
 
 .account-shop-symbol {
-  font-size: 80px;
-  font-weight: 800;
-  color: rgba(255,255,255,.15);
+  width: 84px;
+  height: 84px;
+  border-radius: 23%;
+  opacity: .4;
 }
 
 .account-empty-state {
@@ -2230,7 +2266,8 @@ button {
 
   .account-hero-symbol {
     right: 12px;
-    font-size: 65px;
+    width: 72px;
+    height: 72px;
   }
 
   .account-dashboard-layout {
