@@ -466,7 +466,7 @@ function ProductPage({ products }: { products: Product[] }) {
     );
   }
 
-  const whatsappNumber = "918538909232";
+  const whatsappNumber = "916205196249";
 
   const whatsappMessage = `Hello ANSU CREATE!
 
@@ -625,22 +625,40 @@ function ContactPage() {
           <h2>Let's talk about<br />your next idea.</h2>
           <p>
             For product questions, support or general enquiries,
-            contact us through email.
+            contact us through WhatsApp or email.
           </p>
 
-          <a
-            href="mailto:officialanexz@gmail.com"
-            className="contact-email"
-          >
-            <span className="contact-icon">
-              <Mail size={20} />
-            </span>
-            <span>
-              <small>EMAIL SUPPORT</small>
-              <strong>officialanexz@gmail.com</strong>
-            </span>
-            <ArrowUpRight size={18} />
-          </a>
+          <div className="contact-methods">
+            <a
+              href="https://wa.me/916205196249"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-email"
+            >
+              <span className="contact-icon">
+                <MessageCircle size={20} />
+              </span>
+              <span>
+                <small>WHATSAPP</small>
+                <strong>+91 6205196249</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </a>
+
+            <a
+              href="mailto:officialanexz@gmail.com"
+              className="contact-email"
+            >
+              <span className="contact-icon">
+                <Mail size={20} />
+              </span>
+              <span>
+                <small>EMAIL SUPPORT</small>
+                <strong>officialanexz@gmail.com</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
 
           <div className="contact-note">
             <MessageCircle size={19} />
