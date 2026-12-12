@@ -640,7 +640,7 @@ function ContactPage() {
               </span>
               <span>
                 <small>WHATSAPP</small>
-                <strong>+91 6205196249</strong>
+                <strong>Chat with us on WhatsApp</strong>
               </span>
               <ArrowUpRight size={18} />
             </a>
